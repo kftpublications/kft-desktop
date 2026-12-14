@@ -196,7 +196,7 @@ function videoMeta(v) {
   return [v.pl, fmtDate(v.r, true) || fmtDate(v.d, true)].filter(Boolean).join(" · ");
 }
 function videoBadge(v) {
-  return v.kind === "short" ? "Short" : (IDX.isAudioOnly ? IDX.isAudioOnly(v) : v._audio) ? "Audio" : v.q4k ? "Film · 4K" : (IDX.isDoc ? IDX.isDoc(v) : v._doc) ? "Film" : v.aud ? "Audio extract" : v.kind === "extract" ? "Extract" : v.kind === "full" ? "Full" : v.kind === "podcast" ? "Podcast" : null;
+  return v.kind === "short" ? "Short" : (IDX.isAudioOnly ? IDX.isAudioOnly(v) : v._audio) ? "Audio" : v.q4k ? "Documentary/Film · 4K" : (IDX.isDoc ? IDX.isDoc(v) : v._doc) ? "Documentary/Film" : v.aud ? "Audio extract" : v.kind === "extract" ? "Extract" : v.kind === "full" ? "Full" : v.kind === "podcast" ? "Podcast" : null;
 }
 let eagerLeft = 0;
 const EAGER = 8;
@@ -323,7 +323,7 @@ view.home = () => {
     "div",
     { class: "tile-grid" },
     tile("#/topics", "Topics", `${nf.format(c.topics.topics)} topics · ${nf.format(c.topics.items)} items`),
-    tile("#/watch", "Watch", `${nf.format(c.watch.extracts)} extracts · ${nf.format(c.watch.full)} full-length · ${nf.format(c.watch.documentaries)} films`),
+    tile("#/watch", "Watch", `${nf.format(c.watch.extracts)} extracts · ${nf.format(c.watch.full)} full-length · ${nf.format(c.watch.documentaries)} documentaries/films`),
     tile("#/listen", "Listen", `${nf.format(c.listen.audioOnly)} audio talks · ${nf.format(c.listen.podcastEpisodes)} podcast episodes`),
     tile("#/read", "Read", `${nf.format(c.read.articles)} articles · ${nf.format(c.read.transcripts)} transcripts · ${nf.format(c.read.extracts)} book extracts`)
   );
@@ -538,7 +538,7 @@ function topicItemRow(i) {
   }
   return h("div", { class: "row noart unlinked" }, h("div", null, h("div", { class: "t" }, h("span", { class: "kind", text: i.label || "Item" }), i.title), h("div", { class: "m", text: i.note || "Not in the app yet" })), h("div"));
 }
-const WATCH_TABS = [["extracts", "Extracts"], ["full", "Full-length videos"], ["documentaries", "Documentaries"], ["subtitles", "Subtitles"]];
+const WATCH_TABS = [["extracts", "Extracts"], ["full", "Full-length videos"], ["documentaries", "Documentaries/Films"], ["subtitles", "Subtitles"]];
 const WATCH_LEDE = {
   extracts: "Short extracts from talks and dialogues, as labelled “Video extract” on kfoundation.org, plus YouTube Shorts.",
   full: "Complete talks, discussions, dialogues and seminars, as labelled “Full video” on kfoundation.org.",
@@ -1119,7 +1119,7 @@ view.about = () => {
       h("p", { text: `There are no accounts, analytics or ads. Reading size and listening position stay ${WHERE}.` }),
       h("p", { text: "Videos play in YouTube’s embedded player; YouTube’s Terms of Service apply. Podcast audio streams from Podbean. The app opens no other websites. Fonts: Source Serif 4, Inter and Archivo Narrow, under the SIL Open Font License." })
     ),
-    h("dl", { class: "facts" }, ...Object.entries({ Topics: `${c.topics.topics} topics, ${c.topics.items} items`, Watch: `${c.watch.extracts} extracts, ${c.watch.full} full-length, ${c.watch.documentaries} documentaries, ${c.watch.subtitled} with subtitles`, Listen: `${c.listen.audioOnly} audio talks, ${c.listen.uoc} + ${c.listen.collection} podcast episodes`, Read: `${c.read.articles} articles, ${c.read.transcripts} transcripts, ${c.read.extracts} book extracts, ${c.read.quotes} quote collections` }).flatMap(([k, v]) => [h("dt", { text: k }), h("dd", { text: v })]))
+    h("dl", { class: "facts" }, ...Object.entries({ Topics: `${c.topics.topics} topics, ${c.topics.items} items`, Watch: `${c.watch.extracts} extracts, ${c.watch.full} full-length, ${c.watch.documentaries} documentaries/films, ${c.watch.subtitled} with subtitles`, Listen: `${c.listen.audioOnly} audio talks, ${c.listen.uoc} + ${c.listen.collection} podcast episodes`, Read: `${c.read.articles} articles, ${c.read.transcripts} transcripts, ${c.read.extracts} book extracts, ${c.read.quotes} quote collections` }).flatMap(([k, v]) => [h("dt", { text: k }), h("dd", { text: v })]))
   );
 };
 function notFound() {
@@ -1268,11 +1268,11 @@ range.addEventListener("change", () => {
   seeking = false;
 });
 audio.addEventListener("play", () => {
-  $("#pl-play").textContent = "❚❚";
+  $("#pl-play").classList.add("is-playing");
   $("#pl-play").setAttribute("aria-label", "Pause");
 });
 audio.addEventListener("pause", () => {
-  $("#pl-play").textContent = "▶";
+  $("#pl-play").classList.remove("is-playing");
   $("#pl-play").setAttribute("aria-label", "Play");
 });
 audio.addEventListener("loadedmetadata", () => {

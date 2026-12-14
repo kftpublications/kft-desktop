@@ -3,7 +3,7 @@
 // - text ranges of data/read/*.pack: cached per range (Cache API cannot store 206 responses, so the bytes are kept as 200)
 // - everything else (index.html, js, css, home-boot.json, coverage.json): stale-while-revalidate
 // Third-party media (YouTube, Podbean) is never cached.
-const CACHE = "kft-web-c64edc3c71af-20261214T095911-mxn4o2k0";
+const CACHE = "kft-web-c64edc3c71af-20261214T095911-mxnabk8w";
 const SHELL = ["./","index.html","css/app.css","js/app.js","js/theme.js","fonts/fonts.css","img/kft-logo.png","data/home-boot.json","data/coverage.json"];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('kft-web-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
